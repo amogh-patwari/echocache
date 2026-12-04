@@ -60,6 +60,7 @@ public class PgVectorSemanticCache implements SemanticCache {
                             + "FROM semantic_cache ORDER BY embedding <=> ?::vector LIMIT 1",
                     (rs, i) -> new Hit(rs.getString("answer"), rs.getDouble("similarity")),
                     vec, vec);
+            if (!hits.isEmpty()) log.info("closest similarity={}", hits.get(0).similarity());
             if (!hits.isEmpty() && hits.get(0).similarity() >= threshold) {
                 log.info("semantic hit, similarity={}", hits.get(0).similarity());
                 return Optional.of(hits.get(0).answer());

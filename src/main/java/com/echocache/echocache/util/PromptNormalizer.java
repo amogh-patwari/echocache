@@ -2,12 +2,18 @@ package com.echocache.echocache.util;
 
 public final class PromptNormalizer {
 
-    private PromptNormalizer(){
-
+    private PromptNormalizer() {
     }
 
-    public static String normalize(String prompt){
-        return prompt.trim().toLowerCase().replaceAll("\\s+", " ").replaceAll("[?.!]+$", "");
+    public static String normalize(String prompt) {
+        if (prompt == null || prompt.isBlank()) {
+            return "";
+        }
+        return prompt.trim()
+                .toLowerCase()
+                .replaceAll("\\s+", " ")
+                .replaceAll("[?.!]+$", "")
+                .trim();
     }
 }
 
