@@ -16,6 +16,7 @@ public class FallbackLlmClient implements LlmClient {
 
     public FallbackLlmClient(List<LlmProvider> providers) {
         this.providers = providers;
+        log.info("LLM providers in order: {}", providers.stream().map(LlmProvider::name).toList());
     }
 
     @Override

@@ -34,20 +34,20 @@ public class ChatService {
         long start = System.nanoTime();
         String key = PromptNormalizer.normalize(prompt);
 
-        // 1. identical text already answered?
+        // 1. identical text already answered
         Optional<String> exact = exactCache.get(key);
         if (exact.isPresent()) {
             return finish(exact.get(), CacheSource.EXACT, "cache", start);
         }
 
-        // 2. different words, same meaning?
+        // 2. different words, same meaning
         Optional<String> semantic = semanticCache.lookup(key);
         if (semantic.isPresent()) {
             exactCache.put(key, semantic.get());
             return finish(semantic.get(), CacheSource.SEMANTIC, "cache", start);
         }
 
-        // 3. real miss: pay for the LLM once, remember in both layers
+        // 3. real miss: pay for the LLM once, remember in both layers(cache and semantic cache )
         LlmResult result = llmClient.complete(prompt);
         exactCache.put(key, result.answer());
         semanticCache.store(key, result.answer());
